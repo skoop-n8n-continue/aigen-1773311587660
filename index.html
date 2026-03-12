@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Theraleaf Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --accent-color: #dea34f;
+            --text-color: #eaeac3;
+            --default-color: #eae9c3;
+            --hybrid-color: #778970;
+            --indica-color: #5d7990;
+            --sativa-color: #dea34f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            padding: 40px 60px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 {
+            font-size: 70px;
+            margin: 0;
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .brand-name {
+            font-size: 30px;
+            color: var(--text-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .menu-wrapper {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding-bottom: 100vh; /* Allow scrolling past bottom */
+            animation: scrollMenu 40s linear infinite;
+        }
+
+        .category-header {
+            font-size: 45px;
+            color: var(--accent-color);
+            margin: 0 0 20px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, rgba(222,163,79,0.2) 0%, transparent 100%);
+            padding: 10px 20px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .grid-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            padding: 10px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: rgba(234, 234, 195, 0.6);
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(222, 163, 79, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .grid-header span:not(:first-child) {
+            text-align: right;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .product-name {
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .strain-type {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .strain-h { background-color: rgba(119, 137, 112, 0.2); color: var(--hybrid-color); border: 1px solid var(--hybrid-color); }
+        .strain-i { background-color: rgba(93, 121, 144, 0.2); color: var(--indica-color); border: 1px solid var(--indica-color); }
+        .strain-s { background-color: rgba(222, 163, 79, 0.2); color: var(--sativa-color); border: 1px solid var(--sativa-color); }
+
+        .thc-badge {
+            color: rgba(234, 234, 195, 0.7);
+        }
+
+        .price-col {
+            text-align: right;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--default-color);
+        }
+
+        .price-empty {
+            color: rgba(234, 234, 195, 0.2);
+        }
+
+        @keyframes scrollMenu {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(222,163,79,0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .dec-1 { top: -100px; right: -100px; }
+        .dec-2 { bottom: 20%; left: -150px; }
+
+    </style>
+</head>
+<body>
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>FLOWER</h1>
+            <div class="brand-name">THERALEAF</div>
+        </header>
+
+        <div class="menu-wrapper">
+            <div class="menu-content" id="menu-content">
+                <!-- Content generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data based on extraction
+        const menuData = [
+            {
+                brand: "PUFFY",
+                items: [
+                    { name: "Airheadz", type: "I", thc: "24%", prices: { "3.5G": "$15", "7G": "-", "14G": "-" } },
+                    { name: "Blue Dream", type: "S", thc: "28%", prices: { "3.5G": "-", "7G": "$45", "14G": "-" } },
+                    { name: "Biscotti Runtz", type: "H", thc: "26%", prices: { "3.5G": "$20", "7G": "-", "14G": "-" } },
+                    { name: "Dirty South Gumbo", type: "I", thc: "29%", prices: { "3.5G": "-", "7G": "$45", "14G": "-" } },
+                    { name: "Gummiez", type: "H", thc: "25%", prices: { "3.5G": "$18", "7G": "-", "14G": "-" } },
+                    { name: "Lemon Cherry Gelato", type: "H", thc: "27%", prices: { "3.5G": "$20", "7G": "$45", "14G": "-" } },
+                    { name: "Purple Punch", type: "I", thc: "22%", prices: { "3.5G": "$15", "7G": "-", "14G": "-" } },
+                ]
+            },
+            {
+                brand: "GRRIFTERS",
+                items: [
+                    { name: "Big League Choo", type: "I", thc: "30%", prices: { "3.5G": "-", "7G": "$49", "14G": "-" } },
+                    { name: "Blue Nerdz", type: "H", thc: "28%", prices: { "3.5G": "-", "7G": "$49", "14G": "-" } },
+                    { name: "Bubblegum OG", type: "I", thc: "25%", prices: { "3.5G": "$25", "7G": "-", "14G": "-" } },
+                    { name: "Slap City Gas", type: "I", thc: "32%", prices: { "3.5G": "$25", "7G": "$45", "14G": "$90" } },
+                    { name: "Tropicana Cookies", type: "S", thc: "26%", prices: { "3.5G": "-", "7G": "$49", "14G": "-" } },
+                    { name: "Wedding Cake", type: "H", thc: "29%", prices: { "3.5G": "$25", "7G": "-", "14G": "-" } },
+                    { name: "White Runtz", type: "H", thc: "27%", prices: { "3.5G": "$25", "7G": "$49", "14G": "-" } }
+                ]
+            }
+        ];
+
+        function getStrainClass(type) {
+            switch(type.toUpperCase()) {
+                case 'H': return 'strain-h';
+                case 'I': return 'strain-i';
+                case 'S': return 'strain-s';
+                default: return '';
+            }
+        }
+
+        function getStrainName(type) {
+            switch(type.toUpperCase()) {
+                case 'H': return 'Hybrid';
+                case 'I': return 'Indica';
+                case 'S': return 'Sativa';
+                default: return type;
+            }
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-content');
+            let html = '';
+
+            menuData.forEach(category => {
+                html += `
+                    <div class="category-section">
+                        <h2 class="category-header">${category.brand}</h2>
+                        <div class="grid-header">
+                            <span>Strain</span>
+                            <span>3.5g</span>
+                            <span>7g</span>
+                            <span>14g</span>
+                        </div>
+                        <div class="product-list">
+                `;
+
+                category.items.forEach(item => {
+                    html += `
+                        <div class="product-row">
+                            <div class="product-info">
+                                <div class="product-name">${item.name}</div>
+                                <div class="product-meta">
+                                    <span class="strain-type ${getStrainClass(item.type)}">${getStrainName(item.type)}</span>
+                                    <span class="thc-badge">THC ${item.thc}</span>
+                                </div>
+                            </div>
+                            <div class="price-col ${item.prices['3.5G'] === '-' ? 'price-empty' : ''}">${item.prices['3.5G']}</div>
+                            <div class="price-col ${item.prices['7G'] === '-' ? 'price-empty' : ''}">${item.prices['7G']}</div>
+                            <div class="price-col ${item.prices['14G'] === '-' ? 'price-empty' : ''}">${item.prices['14G']}</div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Duplicate content for smooth infinite scrolling
+            container.innerHTML = html + html;
+
+            // Adjust animation duration based on content height
+            setTimeout(() => {
+                const contentHeight = container.scrollHeight / 2;
+                // Roughly 50px per second scroll speed
+                const duration = Math.max(20, contentHeight / 50);
+                container.style.animationDuration = `${duration}s`;
+            }, 100);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderMenu);
+    </script>
+</body>
+</html>
